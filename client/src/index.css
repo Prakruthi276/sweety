@@ -77,3 +77,117 @@ th { color: var(--muted); font-size: 0.85rem; }
   color: var(--muted); cursor: pointer; display: flex; align-items: center; border-radius: 4px; }
 .password-toggle:hover { color: var(--text); }
 .password-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+/* ── Chat page ─────────────────────────────────────────────── */
+.chat-card { height: calc(100vh - 120px); min-height: 420px; display: grid;
+  grid-template-rows: auto 1fr auto auto; gap: 12px; }
+
+.chat-header { display: flex; align-items: center; justify-content: space-between; }
+.chat-header h2 { margin: 0; }
+.small-btn { padding: 6px 12px; font-size: 0.85rem; }
+
+.chat-messages { overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  padding: 4px 2px; scroll-behavior: smooth; }
+
+.chat-empty { text-align: center; margin: auto; padding: 24px; }
+
+.chat-bubble { display: grid; gap: 2px; max-width: 82%; }
+.chat-bubble--user { align-self: end; margin-left: auto; }
+.chat-bubble--assistant { align-self: start; margin-right: auto; }
+
+.chat-role { font-size: 0.75rem; font-weight: 600; color: var(--muted);
+  padding: 0 4px; }
+.chat-bubble--user .chat-role { text-align: right; color: var(--brand); }
+
+.chat-text { margin: 0; padding: 10px 14px; border-radius: 14px; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word; }
+.chat-bubble--user .chat-text { background: var(--brand); color: var(--on-brand);
+  border-bottom-right-radius: 4px; }
+.chat-bubble--tool { align-self: center; margin: 0 auto; }
+.chat-bubble--tool .chat-text { background: #f0fdf4; border: 1px solid #86efac;
+  color: #166534; border-radius: 8px; font-size: 0.875rem; }
+
+/* Confirm card */
+.confirm-card { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px;
+  padding: 1rem 1.25rem; display: grid; gap: 0.75rem; max-width: 340px; margin: 0 auto; }
+.confirm-title { font-weight: 600; font-size: 0.95rem; color: #92400e; margin: 0; }
+.confirm-details { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.confirm-details li { display: flex; justify-content: space-between; font-size: 0.875rem; }
+.confirm-details li span { color: var(--muted); }
+.confirm-actions { display: flex; gap: 0.5rem; }
+.confirm-actions button { flex: 1; padding: 0.4rem 0.75rem; font-size: 0.875rem; }
+.chat-bubble--assistant .chat-text { background: var(--bg); border: 1px solid var(--line);
+  border-bottom-left-radius: 4px; }
+
+/* blinking cursor while streaming */
+.chat-cursor { display: inline-block; width: 2px; height: 1em; background: var(--muted);
+  margin-left: 2px; vertical-align: text-bottom; border-radius: 1px;
+  animation: blink 0.9s step-end infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.chat-form { display: flex; gap: 8px; }
+.chat-form input { flex: 1; }
+.chat-form button { flex-shrink: 0; min-width: 72px; }
+
+/* ── Food note table cell ───────────────────────────────────────────────── */
+.food-note-cell { white-space: normal; max-width: 220px; }
+.food-note { font-size: 0.85rem; color: var(--text); }
+
+/* ── Modal overlay ──────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid; place-items: center; padding: 16px;
+}
+.modal-box {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 24px; width: 100%; max-width: 480px;
+  display: grid; gap: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+.modal-title { font-size: 1.1rem; margin: 0; }
+.modal-disclaimer { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+/* ── Alert list inside modal ────────────────────────────────────────────── */
+.alert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.alert-item {
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 0.9rem; line-height: 1.5;
+  border-left: 4px solid transparent;
+}
+
+/* critical — severe hypo/hyperglycemia */
+.alert-item--critical {
+  background: #fdecea; color: #7f1d1d;
+  border-left-color: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  .alert-item--critical { background: #3a1f1d; color: #ff8a80; border-left-color: #ff8a80; }
+}
+
+/* high — diabetic range or low fasting */
+.alert-item--high {
+  background: #fff3e0; color: #78350f;
+  border-left-color: #f97316;
+}
+@media (prefers-color-scheme: dark) {
+  .alert-item--high { background: #2d1f0a; color: #fdba74; border-left-color: #f97316; }
+}
+
+/* medium — pre-diabetic range */
+.alert-item--medium {
+  background: #fefce8; color: #713f12;
+  border-left-color: #eab308;
+}
+@media (prefers-color-scheme: dark) {
+  .alert-item--medium { background: #27220a; color: #fde047; border-left-color: #eab308; }
+}
+
+/* info — trend alerts (rising / falling / unstable) */
+.alert-item--info {
+  background: #eff6ff; color: #1e3a5f;
+  border-left-color: #3b82f6;
+}
+@media (prefers-color-scheme: dark) {
+  .alert-item--info { background: #0f1f35; color: #93c5fd; border-left-color: #3b82f6; }
+}

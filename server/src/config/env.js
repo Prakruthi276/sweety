@@ -21,9 +21,13 @@ const schema = z.object({
       catch { return false; }
     }, 'APP_TIMEZONE must be a valid IANA timezone, e.g. Asia/Kolkata')
     .default('Asia/Kolkata'),
+  // RAG pipeline
+  OPENAI_API_KEY: z.string().min(1),
+  OPENAI_CHAT_MODEL: z.string().default('gpt-4o-mini'),
+  OPENAI_EMBEDDING_MODEL: z.string().default('text-embedding-3-small'),
 });
 
-const parsed = schema.safeParse(process.env);
+const parsed = schema.safeParse(process.env);//safeparse is used to return the error object so that we can display the issues so carefully
 if (!parsed.success) {
   console.error('Invalid environment variables:', parsed.error.issues);
   process.exit(1);

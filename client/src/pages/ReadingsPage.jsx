@@ -37,11 +37,19 @@ export default function ReadingsPage() {
   const refresh = () => { setLoading(true); setReloadKey((k) => k + 1); };
   const goToPage = (p) => { setLoading(true); setPage(p); };
 
+  // Returns { reading, alerts } so ReadingForm can show the alerts popup
   const save = async (values) => {
-    if (editing) await api.put(`/readings/${editing.id}`, values);
-    else await api.post('/readings', values);
+    let result;
+    if (editing) {
+      const { data } = await api.put(`/readings/${editing.id}`, values);
+      result = data;
+    } else {
+      const { data } = await api.post('/readings', values);
+      result = data;
+    }
     setEditing(null);
     refresh();
+    return result; // { reading, alerts }
   };
 
   const remove = async (reading) => {
@@ -72,7 +80,13 @@ export default function ReadingsPage() {
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>Date</th><th>Time slot</th><th>Value (mg/dl)</th><th></th></tr>
+                <tr>
+                  <th>Date</th>
+                  <th>Time slot</th>
+                  <th>Value (mg/dl)</th>
+                  <th>Food eaten</th>
+                  <th></th>
+                </tr>
               </thead>
               <tbody>
                 {readings.map((r) => (
@@ -80,6 +94,11 @@ export default function ReadingsPage() {
                     <td>{formatDate(r.date)}</td>
                     <td>{r.slotLabel}</td>
                     <td>{r.value}</td>
+                    <td className="food-note-cell">
+                      {r.foodNote
+                        ? <span className="food-note">{r.foodNote}</span>
+                        : <span className="muted small">—</span>}
+                    </td>
                     <td className="row-actions">
                       <button type="button" className="link" onClick={() => setEditing(r)}>Edit</button>
                       <button type="button" className="link danger" onClick={() => remove(r)}>Delete</button>

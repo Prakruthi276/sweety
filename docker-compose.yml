@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sweety-postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: sweety
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Prakku@123
+      PGTZ: Asia/Kolkata
+    volumes:
+      - sweety_pgdata:/var/lib/postgresql/data    
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sweety"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sweety_pgdata:
