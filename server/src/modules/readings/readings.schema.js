@@ -17,7 +17,13 @@ const date = z
   .refine(isValidDateString, 'Date must be a valid date in YYYY-MM-DD format.')
   .refine((v) => !isValidDateString(v) || v <= todayString(), 'Date cannot be in the future.');
 
-const readingSchema = z.object({ date, slot, value: glucoseValue });
+const foodNote = z
+  .string()
+  .max(300, 'Food note cannot exceed 300 characters.')
+  .optional()
+  .transform((v) => (v?.trim() === '' ? undefined : v?.trim()));
+
+const readingSchema = z.object({ date, slot, value: glucoseValue, foodNote });
 
 const listQuerySchema = z.object({
   date: z

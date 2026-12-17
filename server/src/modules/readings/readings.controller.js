@@ -10,7 +10,8 @@ const parseId = (req) => {
 };
 
 exports.create = async (req, res) => {
-  res.status(201).json({ reading: await service.create(req.userId, req.body) });
+  const { reading, alerts } = await service.create(req.userId, req.body);
+  res.status(201).json({ reading, alerts });
 };
 
 exports.list = async (req, res) => {
@@ -22,7 +23,8 @@ exports.getOne = async (req, res) => {
 };
 
 exports.update = async (req, res) => {
-  res.json({ reading: await service.update(req.userId, parseId(req), req.body) });
+  const { reading, alerts } = await service.update(req.userId, parseId(req), req.body);
+  res.json({ reading, alerts });
 };
 
 exports.remove = async (req, res) => {

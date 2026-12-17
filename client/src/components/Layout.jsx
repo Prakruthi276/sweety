@@ -1,9 +1,15 @@
+import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+
+  // Chat state lives here so it survives navigation between pages
+  const [chatMessages, setChatMessages] = useState([]);
+  const [chatStreaming, setChatStreaming] = useState(false);
+  const [chatError, setChatError] = useState('');
 
   const onLogout = async () => {
     await logout();
@@ -17,6 +23,7 @@ export default function Layout() {
         <nav>
           <NavLink to="/" end>Readings</NavLink>
           <NavLink to="/reports">Reports</NavLink>
+          <NavLink to="/chat">AI Chat</NavLink>
         </nav>
         <div className="user">
           <span>{user.name}</span>
@@ -24,7 +31,7 @@ export default function Layout() {
         </div>
       </header>
       <main className="content">
-        <Outlet />
+        <Outlet context={{ chatMessages, setChatMessages, chatStreaming, setChatStreaming, chatError, setChatError }} />
       </main>
     </div>
   );

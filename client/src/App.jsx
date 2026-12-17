@@ -5,6 +5,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import ReadingsPage from './pages/ReadingsPage.jsx';
 import ReportsPage from './pages/ReportsPage.jsx';
+import ChatPage from './pages/ChatPage.jsx';
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<ReadingsPage />} />
           <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/chat" element={<ChatPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
